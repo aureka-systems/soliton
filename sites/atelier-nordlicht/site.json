@@ -1,0 +1,60 @@
+{
+  "theme": "kontur",
+  "lang": "de-AT",
+  "timezone": "Europe/Vienna",
+  "domains": ["atelier-nordlicht.example"],
+  "public": false,
+  "brand": { "name": "Atelier Nordlicht", "tagline": "Keramik" },
+  "seo": { "title": "Atelier Nordlicht · Keramik", "description": "Steinzeug aus einer kleinen Werkstatt. Kurse und Atelierbesuche online buchen." },
+  "contact": { "email": "hallo@atelier-nordlicht.example", "phone": "+43 1 0000001", "address": "Musterhof 12\n1000 Musterstadt" },
+  "form": { "recipient": "hallo@atelier-nordlicht.example", "retentionDays": 180 },
+  "booking": {
+    "mode": "auto",
+    "minNoticeHours": 12,
+    "maxDaysAhead": 90,
+    "stepMinutes": 60,
+    "hours": { "wed": [["14:00", "20:00"]], "fri": [["14:00", "20:00"]], "sat": [["10:00", "16:00"]] },
+    "services": [
+      { "id": "besuch", "title": "Atelierbesuch", "text": "Regal ansehen, anfassen, mitnehmen.", "minutes": 30, "bufferMinutes": 0, "price": "kostenlos" },
+      { "id": "drehen", "title": "Drehscheibe zu zweit", "text": "Zwei Stunden an der Scheibe, Ton und Brand inklusive.", "minutes": 120, "bufferMinutes": 30, "price": "140 €" }
+    ]
+  },
+  "legal": [
+    { "slug": "impressum", "title": "Impressum", "draft": true, "text": "Atelier Nordlicht\nMusterhof 12, 1000 Musterstadt\n\nWeitere Pflichtangaben werden ergänzt." },
+    { "slug": "datenschutz", "title": "Datenschutz", "draft": true, "text": "Diese Website setzt keine Cookies und lädt nichts von fremden Servern.\n\nWeitere Angaben werden ergänzt." }
+  ],
+  "blocks": [
+    { "type": "hero", "id": "start", "data": {
+      "eyebrow": "Steinzeug, bei 1240 Grad gebrannt",
+      "title": "Teller, die bleiben",
+      "text": "Geschirr in kleinen Serien, gedreht und glasiert in Musterstadt. Jedes Stück verträgt Spülmaschine, Backofen und Familie.",
+      "image": { "file": "regal.jpg", "alt": "Drei Vasen und eine Schale auf einem Holzbrett." },
+      "primary": { "label": "Besuch buchen", "target": "#buchen" },
+      "secondary": { "label": "Arbeiten ansehen", "target": "#arbeiten" } } },
+    { "type": "gallery", "id": "arbeiten", "nav": "Arbeiten", "data": {
+      "title": "Aus dem letzten Brand",
+      "text": "Was hier steht, gibt es im Atelier. Größere Serien dauern sechs bis acht Wochen.",
+      "items": [
+        { "image": { "file": "schalen.jpg", "alt": "Gestapelte Schalen in Rot und Sand." }, "caption": "Schale Nr. 4, ab 38 €" },
+        { "image": { "file": "teller.jpg", "alt": "Runder Teller mit dunklem Rand von oben." }, "caption": "Teller flach, 26 cm, 42 €" }
+      ] } },
+    { "type": "cards", "id": "kurse", "nav": "Kurse", "data": {
+      "title": "Selbst drehen",
+      "text": "Vorkenntnisse braucht niemand. Schürzen hängen am Haken.",
+      "items": [
+        { "tag": "2 Stunden, 140 € zu zweit", "title": "Drehscheibe zu zweit", "text": "Eine Scheibe pro Person. Die zwei besten Stücke werden gebrannt." },
+        { "tag": "Freitagabend, 30 €", "title": "Offene Werkstatt", "text": "Für alle, die schon einmal hier waren und weitermachen wollen." }
+      ] } },
+    { "type": "about", "id": "atelier", "nav": "Atelier", "data": {
+      "title": "Ein Raum, zwei Öfen",
+      "lead": "Der größere heißt Berta und braucht elf Stunden.",
+      "text": "Das Atelier liegt im Hinterhof einer ehemaligen Schlosserei. Gedreht wird unter der Woche, glasiert am Wochenende.",
+      "image": { "file": "teller.jpg", "alt": "Runder Teller mit dunklem Rand von oben." } } },
+    { "type": "booking", "id": "buchen", "nav": "Buchen", "data": {
+      "title": "Kommen Sie vorbei",
+      "text": "Der gewählte Termin gilt sofort. Die Bestätigung kommt mit Kalendereintrag." } },
+    { "type": "contact", "id": "kontakt", "nav": "Kontakt", "data": {
+      "title": "Schreiben Sie uns",
+      "text": "Für Serien, Gastronomie und alles, was nicht in den Kalender passt." } }
+  ]
+}

@@ -1,0 +1,16 @@
+{{define "block-hero"}}<section id="{{.ID}}" class="block hero"><div class="wrap">
+  {{with .Data.eyebrow}}<p class="eyebrow">{{.}}</p>{{end}}
+  <h1>{{.Data.title}}</h1>
+  <div class="hero-row">
+    <div class="hero-text">{{template "prose" .Data.text}}</div>
+    <p class="actions">{{with .Data.primary}}<a class="button" href="{{href .target}}">{{.label}}</a>{{end}}{{with .Data.secondary}}<a class="text-link" href="{{href .target}}">{{.label}}</a>{{end}}</p>
+  </div></div>
+  {{if .Data.image}}<figure class="hero-image">{{picture .Data.image "100vw" true}}</figure>{{end}}
+</section>{{end}}
+
+{{define "block-cards"}}<section id="{{.ID}}" class="block cards"><div class="wrap">
+  <div class="split">{{template "heading" .Data}}<div class="prose">{{template "prose" .Data.text}}</div></div>
+  <ul class="row-list">{{range .Data.items}}
+    <li class="row"><h3>{{.title}}</h3><p class="tag">{{.tag}}</p><div class="prose">{{template "prose" .text}}</div></li>{{end}}
+  </ul>
+</div></section>{{end}}

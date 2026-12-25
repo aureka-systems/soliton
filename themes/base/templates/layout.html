@@ -1,0 +1,87 @@
+{{define "head"}}<!doctype html>
+<html lang="{{.Site.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{end}}
+
+{{define "assets"}}<meta name="theme-color" content="{{index .Theme.Tokens "paper"}}">
+{{if not .Site.Public}}<meta name="robots" content="noindex, nofollow, noarchive">{{end}}
+<link rel="icon" href="{{index .Asset "icon.svg"}}" type="image/svg+xml">
+<link rel="stylesheet" href="{{index .Asset "style.css"}}">
+<script src="{{index .Asset "site.js"}}" defer></script>
+{{end}}
+
+{{define "page-home"}}{{template "head" .}}
+<title>{{.Site.SEO.Title}}</title>
+<meta name="description" content="{{.Site.SEO.Description}}">
+{{if .Site.Public}}<link rel="canonical" href="{{.Site.BaseURL}}/">{{end}}
+{{template "assets" .}}
+{{if .Site.Has "booking"}}<script src="{{index .Asset "booking.js"}}" defer></script>{{end}}
+</head>
+<body class="theme-{{.Theme.Name}}">
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-name">{{.Site.Brand.Name}}</span>{{with .Site.Brand.Tagline}}<span class="brand-tagline">{{.}}</span>{{end}}</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menü</button>
+    <nav id="navigation" class="navigation" aria-label="Hauptnavigation">
+      {{range .Site.Visible}}{{if .Nav}}<a href="#{{.ID}}">{{.Nav}}</a>{{end}}{{end}}
+    </nav>
+  </div>
+</header>
+<main id="inhalt">
+{{range .Site.Visible}}{{renderBlock .}}
+{{end}}</main>
+{{template "footer" .}}
+</body>
+</html>
+{{end}}
+
+{{define "footer"}}<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© {{.Year}} {{.Site.Brand.Name}}</p>
+    {{if .Site.Legal}}<nav aria-label="Rechtliches">{{range .Site.Legal}}<a href="/{{.Slug}}.html">{{.Title}}</a>{{end}}</nav>{{end}}
+  </div>
+</footer>{{end}}
+
+{{define "plain-open"}}{{template "assets" .}}
+<meta name="robots" content="noindex">
+</head>
+<body class="theme-{{.Theme.Name}} plain">
+<main id="inhalt" class="notice wrap">
+<p class="eyebrow"><a href="/">{{.Site.Brand.Name}}</a></p>{{end}}
+
+{{define "page-legal"}}{{template "head" .}}
+<title>{{.Legal.Title}} · {{.Site.Brand.Name}}</title>
+{{template "plain-open" .}}
+<h1>{{.Legal.Title}}</h1>
+{{if .Legal.Draft}}<p class="draft">Entwurf. Dieser Text ist noch nicht geprüft und nicht vollständig.</p>{{end}}
+{{range paragraphs .Legal.Text}}<p class="pre">{{.}}</p>
+{{end}}</main>
+{{template "footer" .}}
+</body>
+</html>
+{{end}}
+
+{{define "page-danke"}}{{template "head" .}}
+<title>Nachricht gesendet · {{.Site.Brand.Name}}</title>
+{{template "plain-open" .}}
+<h1>Danke, Ihre Nachricht ist angekommen.</h1>
+<p>Die Antwort kommt an die E-Mail-Adresse, die Sie angegeben haben.</p>
+<p><a class="button" href="/">Zur Startseite</a></p>
+</main>
+</body>
+</html>
+{{end}}
+
+{{define "page-404"}}{{template "head" .}}
+<title>Seite nicht gefunden · {{.Site.Brand.Name}}</title>
+{{template "plain-open" .}}
+<h1>Diese Seite gibt es nicht.</h1>
+<p>Vielleicht wurde sie umbenannt. Auf der Startseite finden Sie alle Inhalte.</p>
+<p><a class="button" href="/">Zur Startseite</a></p>
+</main>
+</body>
+</html>
+{{end}}

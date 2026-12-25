@@ -1,0 +1,13 @@
+{
+  "label": "Kontur",
+  "description": "Kräftig und kantig, mit großer Schrift und klaren Linien. Für Ateliers, Handwerk und Gestaltung.",
+  "tokens": {
+    "paper": "#ffffff",
+    "surface": "#ffffff",
+    "ink": "#141210",
+    "muted": "#57504a",
+    "accent": "#c2360a",
+    "on-accent": "#ffffff",
+    "line": "#141210"
+  }
+}

@@ -1,0 +1,34 @@
+# Eigener Host: Caddy übernimmt HTTPS. Hinter dem gemeinsamen Proxy auf Blossom
+# stattdessen `folio caddy -http` verwenden und die Ports weglassen.
+name: aureka-folio
+
+services:
+  folio:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ./sites:/srv/sites:ro
+      - data:/srv/data
+      - out:/srv/out
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+
+  caddy:
+    image: caddy:2.11.4-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - out:/srv/out:ro
+      - caddy:/data
+
+volumes:
+  data:
+  out:
+  caddy:

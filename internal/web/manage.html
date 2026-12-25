@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{.Site.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{.Title}} · {{.Site.Brand.Name}}</title>
+<link rel="icon" href="/assets/icon.svg">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="plain">
+<main class="notice wrap">
+  <p class="eyebrow"><a href="/">{{.Site.Brand.Name}}</a></p>
+  <h1>{{.Title}}</h1>
+  {{with .Text}}<p role="status">{{.}}</p>{{end}}
+  {{with .Booking}}
+  <dl class="facts">
+    <div><dt>Termin</dt><dd>{{.Title}}</dd></div>
+    <div><dt>Wann</dt><dd>{{$.When}}</dd></div>
+    {{with $.Where}}<div><dt>Wo</dt><dd>{{.}}</dd></div>{{end}}
+    {{if $.Owner}}
+    <div><dt>Name</dt><dd>{{.Name}}</dd></div>
+    <div><dt>E-Mail</dt><dd><a href="mailto:{{.Email}}">{{.Email}}</a></dd></div>
+    {{with .Phone}}<div><dt>Telefon</dt><dd>{{.}}</dd></div>{{end}}
+    {{with .Note}}<div><dt>Nachricht</dt><dd class="pre">{{.}}</dd></div>{{end}}
+    {{end}}
+  </dl>
+  {{end}}
+  {{if .Actions}}
+  <form method="post" action="/termin" class="actions">
+    <input type="hidden" name="t" value="{{.Token}}">
+    {{range .Actions}}<button class="{{.Class}}" name="status" value="{{.Status}}">{{.Label}}</button>{{end}}
+  </form>
+  {{end}}
+</main>
+</body>
+</html>

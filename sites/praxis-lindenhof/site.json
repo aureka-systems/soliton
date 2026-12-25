@@ -1,0 +1,75 @@
+{
+  "theme": "ruhe",
+  "lang": "de-AT",
+  "timezone": "Europe/Vienna",
+  "domains": ["praxis-lindenhof.example", "www.praxis-lindenhof.example"],
+  "public": false,
+  "brand": { "name": "Praxis Lindenhof", "tagline": "Physiotherapie Clara Muster" },
+  "seo": { "title": "Praxis Lindenhof · Physiotherapie", "description": "Physiotherapie in ruhiger Umgebung. Termine online anfragen." },
+  "contact": { "email": "praxis@praxis-lindenhof.example", "phone": "+43 1 0000000", "address": "Musterweg 4\n1000 Musterstadt" },
+  "form": { "recipient": "praxis@praxis-lindenhof.example", "retentionDays": 90 },
+  "booking": {
+    "mode": "request",
+    "minNoticeHours": 24,
+    "maxDaysAhead": 60,
+    "stepMinutes": 30,
+    "hours": {
+      "mon": [["08:30", "12:00"], ["13:00", "17:00"]],
+      "tue": [["08:30", "12:00"]],
+      "thu": [["10:00", "13:00"], ["14:00", "19:00"]],
+      "fri": [["08:30", "12:00"]]
+    },
+    "closed": [{ "from": "2026-12-24", "to": "2027-01-06", "label": "Weihnachtsferien" }],
+    "services": [
+      { "id": "erstgespraech", "title": "Erstbefund", "text": "Befund, erste Behandlung und gemeinsamer Plan.", "minutes": 60, "bufferMinutes": 15, "price": "95 €" },
+      { "id": "folgetermin", "title": "Folgetermin", "text": "Einzelbehandlung nach dem Erstbefund.", "minutes": 45, "bufferMinutes": 15, "price": "75 €" }
+    ],
+    "retentionDays": 90
+  },
+  "legal": [
+    { "slug": "impressum", "title": "Impressum", "draft": true, "text": "Praxis Lindenhof, Clara Muster\nMusterweg 4, 1000 Musterstadt\n\nBerufsbezeichnung, zuständige Behörde und weitere Pflichtangaben werden ergänzt." },
+    { "slug": "datenschutz", "title": "Datenschutz", "draft": true, "text": "Diese Website setzt keine Cookies und lädt nichts von fremden Servern.\n\nAngaben aus dem Kontaktformular und aus Terminanfragen werden per E-Mail zugestellt und nach 90 Tagen vom Webserver gelöscht.\n\nVerantwortliche Stelle, Rechtsgrundlagen, Auftragsverarbeiter und Betroffenenrechte werden ergänzt." }
+  ],
+  "blocks": [
+    { "type": "hero", "id": "start", "data": {
+      "eyebrow": "Physiotherapie in Musterstadt",
+      "title": "Wieder leicht bewegen.",
+      "text": "Nach einer Verletzung, bei Rückenschmerzen oder weil der Alltag Spuren hinterlässt: Ich nehme mir eine volle Stunde Zeit, bevor wir mit der Behandlung beginnen.",
+      "image": { "file": "raum.jpg", "alt": "Heller Behandlungsraum mit Fensterlicht und einer Pflanze." },
+      "primary": { "label": "Termin anfragen", "target": "#termin" },
+      "secondary": { "label": "Behandlungen ansehen", "target": "#angebot" } } },
+    { "type": "cards", "id": "angebot", "nav": "Behandlungen", "data": {
+      "title": "Wobei ich helfe",
+      "text": "Jede Behandlung ist einzeln. Gruppen oder parallele Termine gibt es hier nicht.",
+      "items": [
+        { "tag": "Rücken und Nacken", "title": "Wenn langes Sitzen schmerzt", "text": "Wir lösen, was verspannt ist, und finden zwei bis drei Übungen, die in Ihren Arbeitstag passen." },
+        { "tag": "Nach Operationen", "title": "Wenn das Gelenk neu lernen muss", "text": "Aufbau in kleinen Schritten, abgestimmt mit dem Befund aus dem Krankenhaus." },
+        { "tag": "Sport", "title": "Wenn Sie zurück ins Training wollen", "text": "Belastungstest, Technik und ein Plan bis zum ersten Lauf." }
+      ] } },
+    { "type": "about", "id": "ueber-mich", "nav": "Über mich", "data": {
+      "title": "Clara Muster",
+      "lead": "Ich behandle Menschen, keine Knie.",
+      "text": "Seit 2014 arbeite ich als Physiotherapeutin, zuerst in einer Unfallklinik, seit 2020 in eigener Praxis.\n\nIn der ersten Stunde frage ich mehr, als ich behandle. Danach wissen wir beide, woran wir arbeiten.",
+      "image": { "file": "detail.jpg", "alt": "Zweig in einer Vase vor einer hellgrünen Wand." } } },
+    { "type": "steps", "id": "ablauf", "nav": "Ablauf", "data": {
+      "title": "So läuft es ab",
+      "items": [
+        { "title": "Zeit aussuchen", "text": "Sie wählen online einen freien Termin. Ich bestätige ihn innerhalb eines Werktags." },
+        { "title": "Befund mitbringen", "text": "Überweisung und vorhandene Befunde genügen. Bequeme Kleidung hilft." },
+        { "title": "Plan mitnehmen", "text": "Nach der ersten Stunde wissen Sie, wie viele Termine sinnvoll sind." }
+      ] } },
+    { "type": "faq", "id": "fragen", "data": {
+      "title": "Häufige Fragen",
+      "items": [
+        { "title": "Brauche ich eine Überweisung?", "text": "Für die Behandlung ja, für ein Vorgespräch nicht." },
+        { "title": "Kann ich einen Termin absagen?", "text": "Ja, über den Link in der Bestätigung. Bitte spätestens am Vortag." }
+      ] } },
+    { "type": "booking", "id": "termin", "nav": "Termin", "data": {
+      "title": "Termin anfragen",
+      "text": "Wählen Sie eine freie Zeit. Sie ist sofort für Sie reserviert und wird per E-Mail bestätigt." } },
+    { "type": "contact", "id": "kontakt", "nav": "Kontakt", "data": {
+      "title": "Fragen vorab?",
+      "text": "Schreiben Sie mir ein paar Zeilen oder rufen Sie an. Während der Behandlungen läuft die Mobilbox.",
+      "notice": "Bitte schicken Sie über das Formular keine Befunde oder Diagnosen." } }
+  ]
+}
