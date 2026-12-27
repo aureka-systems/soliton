@@ -14,7 +14,7 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"github.com/aurekasystems/folio/internal/booking"
+	"github.com/aureka-systems/soliton/internal/booking"
 )
 
 const (

@@ -15,7 +15,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/aurekasystems/folio/internal/booking"
+	"github.com/aureka-systems/soliton/internal/booking"
 )
 
 // Client baut einen HTTP-Client für fremde Adressen. Ohne allowPrivate sind
@@ -140,7 +140,7 @@ type CalDAV struct {
 }
 
 func (c *CalDAV) do(ctx context.Context, client *http.Client, method, id string, body []byte) error {
-	req, err := http.NewRequestWithContext(ctx, method, strings.TrimRight(c.URL, "/")+"/folio-"+id+".ics", bytes.NewReader(body))
+	req, err := http.NewRequestWithContext(ctx, method, strings.TrimRight(c.URL, "/")+"/soliton-"+id+".ics", bytes.NewReader(body))
 	if err != nil {
 		return err
 	}

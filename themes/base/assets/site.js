@@ -16,7 +16,7 @@
       if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { set(false); toggle.focus(); }
     });
   }
-  document.querySelectorAll('[data-folio-contact]').forEach(function (form) {
+  document.querySelectorAll('[data-soliton-contact]').forEach(function (form) {
     var status = form.querySelector('.form-status');
     var button = form.querySelector('button[type=submit]');
     form.addEventListener('submit', function (e) {

@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/aurekasystems/folio/internal/content"
+	"github.com/aureka-systems/soliton/internal/content"
 )
 
 const root = "../.."

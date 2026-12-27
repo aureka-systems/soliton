@@ -1,4 +1,4 @@
-module github.com/aurekasystems/folio
+module github.com/aureka-systems/soliton
 
 go 1.27.5
 

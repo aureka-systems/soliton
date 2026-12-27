@@ -17,10 +17,10 @@ import (
 
 	"bytes"
 
-	"github.com/aurekasystems/folio/internal/calendar"
-	"github.com/aurekasystems/folio/internal/content"
-	"github.com/aurekasystems/folio/internal/mail"
-	"github.com/aurekasystems/folio/internal/store"
+	"github.com/aureka-systems/soliton/internal/calendar"
+	"github.com/aureka-systems/soliton/internal/content"
+	"github.com/aureka-systems/soliton/internal/mail"
+	"github.com/aureka-systems/soliton/internal/store"
 )
 
 // tenant bündelt alles, was zu genau einer Site gehört.
@@ -46,7 +46,7 @@ func openTenant(s *content.Site, dataRoot, base string, sender func(dir string) 
 	if err != nil {
 		return nil, err
 	}
-	st, err := store.Open(filepath.Join(dir, "folio.db"))
+	st, err := store.Open(filepath.Join(dir, "soliton.db"))
 	if err != nil {
 		return nil, err
 	}
@@ -243,8 +243,8 @@ func (t *tenant) deliver(ctx context.Context, j store.Job) error {
 		}
 		ts := fmt.Sprint(time.Now().Unix())
 		req.Header.Set("Content-Type", "application/json")
-		req.Header.Set("Folio-Delivery", w.ID)
-		req.Header.Set("Folio-Signature", "t="+ts+",v1="+sign(t.in.WebhookSecret, ts+"."+string(w.Body)))
+		req.Header.Set("Soliton-Delivery", w.ID)
+		req.Header.Set("Soliton-Signature", "t="+ts+",v1="+sign(t.in.WebhookSecret, ts+"."+string(w.Body)))
 		res, err := t.client.Do(req)
 		if err != nil {
 			var ue *url.Error
