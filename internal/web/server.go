@@ -20,11 +20,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/aurekasystems/folio/internal/booking"
-	"github.com/aurekasystems/folio/internal/calendar"
-	"github.com/aurekasystems/folio/internal/content"
-	"github.com/aurekasystems/folio/internal/mail"
-	"github.com/aurekasystems/folio/internal/store"
+	"github.com/aureka-systems/soliton/internal/booking"
+	"github.com/aureka-systems/soliton/internal/calendar"
+	"github.com/aureka-systems/soliton/internal/content"
+	"github.com/aureka-systems/soliton/internal/mail"
+	"github.com/aureka-systems/soliton/internal/store"
 )
 
 const maxOpenPerEmail = 3

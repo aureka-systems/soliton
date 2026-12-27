@@ -14,7 +14,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/aurekasystems/folio/internal/booking"
+	"github.com/aureka-systems/soliton/internal/booking"
 )
 
 type Site struct {

@@ -53,7 +53,7 @@
 
 {{define "block-booking"}}<section id="{{.ID}}" class="block booking"><div class="wrap split">
   <div>{{template "heading" .Data}}<div class="prose">{{template "prose" .Data.text}}</div></div>
-  <div class="folio-booking" data-folio-booking>
+  <div class="soliton-booking" data-soliton-booking>
     <p class="fb-fallback">Termine vereinbaren Sie {{with .Site.Contact.Phone}}telefonisch unter <a href="{{tel .}}">{{.}}</a>{{end}}{{if and .Site.Contact.Phone .Site.Contact.Email}} oder {{end}}{{with .Site.Contact.Email}}per E-Mail an <a href="mailto:{{.}}">{{.}}</a>{{end}}.</p>
   </div>
 </div></section>{{end}}
@@ -64,7 +64,7 @@
   {{with .Address}}<span class="pre">{{.}}</span>{{end}}
 </address>{{end}}
 
-{{define "contact-form"}}{{if .Site.Form.Recipient}}<form class="contact-form" method="post" action="/api/contact" data-folio-contact>
+{{define "contact-form"}}{{if .Site.Form.Recipient}}<form class="contact-form" method="post" action="/api/contact" data-soliton-contact>
   <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" maxlength="120" required></div>
   <div class="field"><label for="cf-email">E-Mail</label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
   <div class="field"><label for="cf-phone">Telefon <span class="optional">(optional)</span></label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>

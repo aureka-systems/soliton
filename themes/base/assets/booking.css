@@ -1,8 +1,8 @@
 /* Buchungsbaustein. Funktioniert auch auf fremden Seiten; Farben haben Rückfallwerte. */
-.folio-booking{--_a:var(--accent,#1d4ed8);--_oa:var(--on-accent,#fff);--_l:var(--line,#d4d4d4);--_m:var(--muted,#595959);--_s:var(--surface,#fff);--_i:var(--ink,#1a1a1a);background:var(--_s);color:var(--_i);border:1px solid var(--_l);border-radius:var(--radius,0);padding:clamp(1rem,3vw,2rem);display:grid;gap:1.75rem;align-content:start;min-width:0}
-.folio-booking *{box-sizing:border-box}
-.folio-booking fieldset{border:0;margin:0;padding:0;min-width:0}
-.folio-booking legend{font-weight:600;padding:0;margin-bottom:.75rem}
+.soliton-booking{--_a:var(--accent,#1d4ed8);--_oa:var(--on-accent,#fff);--_l:var(--line,#d4d4d4);--_m:var(--muted,#595959);--_s:var(--surface,#fff);--_i:var(--ink,#1a1a1a);background:var(--_s);color:var(--_i);border:1px solid var(--_l);border-radius:var(--radius,0);padding:clamp(1rem,3vw,2rem);display:grid;gap:1.75rem;align-content:start;min-width:0}
+.soliton-booking *{box-sizing:border-box}
+.soliton-booking fieldset{border:0;margin:0;padding:0;min-width:0}
+.soliton-booking legend{font-weight:600;padding:0;margin-bottom:.75rem}
 .fb-service{display:grid;grid-template-columns:auto 1fr auto;gap:.1rem .85rem;align-items:baseline;padding:.85rem 0;border-top:1px solid var(--_l);cursor:pointer}
 .fb-service:last-child{border-bottom:1px solid var(--_l)}
 .fb-service input{accent-color:var(--_a);width:1.1rem;height:1.1rem;margin:0;align-self:center}
@@ -22,15 +22,15 @@
 .fb-times button{min-height:2.75rem;border:1px solid var(--_a);background:none;color:inherit;font:inherit;cursor:pointer;font-variant-numeric:tabular-nums;border-radius:var(--radius,0)}
 .fb-form{display:grid;gap:1.1rem;position:relative}
 .fb-form .fb-summary{font-weight:600}
-.folio-booking p{margin:0}
+.soliton-booking p{margin:0}
 .fb-done{display:grid;gap:.75rem}
-.folio-booking>:empty{display:none}
+.soliton-booking>:empty{display:none}
 .fb-done:focus{outline:none}
 .fb-trap{position:absolute;left:-100vw;width:1px;height:1px;overflow:hidden}
-/* Rückfall für fremde Seiten ohne Folio-Theme; :where lässt jedes Theme gewinnen. */
-:where(.folio-booking .field){display:grid;gap:.4rem}
-:where(.folio-booking .field input,.folio-booking .field textarea){width:100%;min-height:3rem;padding:.65rem .8rem;border:1px solid var(--_m);background:var(--_s);color:var(--_i);font:inherit}
-:where(.folio-booking .button){min-height:3rem;padding:.7rem 1.5rem;border:1px solid var(--_a);background:var(--_a);color:var(--_oa);font:inherit;cursor:pointer}
-:where(.folio-booking .hint){color:var(--_m);font-size:.875rem}
-:where(.folio-booking .form-status:empty){display:none}
-:where(.folio-booking .form-status){border-left:4px solid var(--_a);padding-left:1rem}
+/* Rückfall für fremde Seiten ohne Soliton-Theme; :where lässt jedes Theme gewinnen. */
+:where(.soliton-booking .field){display:grid;gap:.4rem}
+:where(.soliton-booking .field input,.soliton-booking .field textarea){width:100%;min-height:3rem;padding:.65rem .8rem;border:1px solid var(--_m);background:var(--_s);color:var(--_i);font:inherit}
+:where(.soliton-booking .button){min-height:3rem;padding:.7rem 1.5rem;border:1px solid var(--_a);background:var(--_a);color:var(--_oa);font:inherit;cursor:pointer}
+:where(.soliton-booking .hint){color:var(--_m);font-size:.875rem}
+:where(.soliton-booking .form-status:empty){display:none}
+:where(.soliton-booking .form-status){border-left:4px solid var(--_a);padding-left:1rem}

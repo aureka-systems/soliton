@@ -1,4 +1,4 @@
-// Package calendar verbindet Folio mit fremden Kalendern: belegte Zeiten lesen
+// Package calendar verbindet Soliton mit fremden Kalendern: belegte Zeiten lesen
 // (iCal), Termine ausgeben (iCal-Feed, Mailanhang) und eintragen (CalDAV).
 package calendar
 
@@ -11,10 +11,10 @@ import (
 
 	ical "github.com/emersion/go-ical"
 
-	"github.com/aurekasystems/folio/internal/booking"
+	"github.com/aureka-systems/soliton/internal/booking"
 )
 
-const UIDSuffix = "@folio"
+const UIDSuffix = "@soliton"
 
 type Event struct {
 	ID, Summary, Description, Location string
@@ -26,13 +26,13 @@ type Event struct {
 func Encode(name string, events []Event) ([]byte, error) {
 	cal := ical.NewCalendar()
 	cal.Props.SetText(ical.PropVersion, "2.0")
-	cal.Props.SetText(ical.PropProductID, "-//Aureka//Folio//DE")
+	cal.Props.SetText(ical.PropProductID, "-//Aureka//Soliton//DE")
 	if name != "" {
 		cal.Props.SetText("X-WR-CALNAME", name)
 	}
 	if len(events) == 0 {
 		// go-ical lehnt leere Kalender ab, ein leerer Feed ist aber normal.
-		return []byte("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Aureka//Folio//DE\r\nEND:VCALENDAR\r\n"), nil
+		return []byte("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Aureka//Soliton//DE\r\nEND:VCALENDAR\r\n"), nil
 	}
 	for _, e := range events {
 		ev := ical.NewEvent()
@@ -140,7 +140,7 @@ func ParseBusy(r io.Reader, loc *time.Location, from, to time.Time) ([]booking.I
 		uid, _ := e.Props.Text(ical.PropUID)
 		transp, _ := e.Props.Text(ical.PropTransparency)
 		status, _ := e.Props.Text(ical.PropStatus)
-		// Eigene Termine kennt Folio schon; sie würden nach einer Absage nachhängen.
+		// Eigene Termine kennt Soliton schon; sie würden nach einer Absage nachhängen.
 		if strings.HasSuffix(uid, UIDSuffix) || strings.EqualFold(transp, "TRANSPARENT") || strings.EqualFold(status, "CANCELLED") {
 			continue
 		}
