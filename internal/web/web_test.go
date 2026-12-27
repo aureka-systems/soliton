@@ -16,8 +16,8 @@ import (
 	"time"
 	_ "time/tzdata"
 
-	"github.com/aurekasystems/folio/internal/content"
-	"github.com/aurekasystems/folio/internal/mail"
+	"github.com/aureka-systems/soliton/internal/content"
+	"github.com/aureka-systems/soliton/internal/mail"
 )
 
 type outbox struct {
@@ -209,7 +209,7 @@ func TestContact(t *testing.T) {
 	if len(m) != 1 || m[0].ReplyTo != "eva@example.com" || strings.ContainsAny(m[0].Subject, "\r\n") || !strings.Contains(m[0].Text, "Hallo\nzweite") {
 		t.Fatalf("%+v", m)
 	}
-	raw, err := mail.Build(&m[0], "folio@kunde.example")
+	raw, err := mail.Build(&m[0], "soliton@kunde.example")
 	if err != nil || strings.Contains(string(raw), "\r\nBcc:") {
 		t.Fatalf("Kopfzeile eingeschleust: %v\n%s", err, raw)
 	}
@@ -270,7 +270,7 @@ func TestIntegrations(t *testing.T) {
 	peer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		b, _ := io.ReadAll(r.Body)
 		mu.Lock()
-		calls = append(calls, call{r.Method, r.URL.Path, string(b), r.Header.Get("Folio-Signature")})
+		calls = append(calls, call{r.Method, r.URL.Path, string(b), r.Header.Get("Soliton-Signature")})
 		mu.Unlock()
 		if u, p, _ := r.BasicAuth(); strings.HasPrefix(r.URL.Path, "/dav") && (u != "u" || p != "p") {
 			w.WriteHeader(401)

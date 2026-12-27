@@ -67,7 +67,7 @@ func Build(m *Message, from string) ([]byte, error) {
 		err := text()
 		return b.Bytes(), err
 	}
-	boundary := "folio" + hex.EncodeToString(id)
+	boundary := "soliton" + hex.EncodeToString(id)
 	h("Content-Type", `multipart/mixed; boundary="`+boundary+`"`)
 	b.WriteString("\r\n--" + boundary + "\r\n")
 	if err := text(); err != nil {
@@ -141,7 +141,7 @@ func (s *SMTP) Send(m *Message) error {
 type Folder string
 
 func (f Folder) Send(m *Message) error {
-	raw, err := Build(m, "folio@localhost")
+	raw, err := Build(m, "soliton@localhost")
 	if err != nil {
 		return err
 	}

@@ -1,9 +1,9 @@
-# Erzeugt von `folio caddy`. Nicht von Hand ändern.
+# Erzeugt von `soliton caddy`. Nicht von Hand ändern.
 {
 	admin off
 }
 
-(folio) {
+(soliton) {
 	encode zstd gzip
 	header {
 		Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
@@ -14,7 +14,7 @@
 	}
 	@service path /api/* /termin
 	handle @service {
-		reverse_proxy folio:8080 {
+		reverse_proxy soliton:8080 {
 			header_up X-Real-IP {client_ip}
 		}
 	}
@@ -37,11 +37,11 @@
 }
 
 atelier-nordlicht.example {
-	import folio atelier-nordlicht
+	import soliton atelier-nordlicht
 }
 
 praxis-lindenhof.example {
-	import folio praxis-lindenhof
+	import soliton praxis-lindenhof
 }
 
 www.praxis-lindenhof.example {

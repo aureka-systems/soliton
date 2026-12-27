@@ -1,13 +1,13 @@
-# Folio
+# Soliton
 
-Basis für Kundenseiten: ein Inhaltsmodell, austauschbare Stile, statische Ausgabe. Dazu ein kleiner Dienst für Kontaktformular und Terminverwaltung.
+Basis für die Kundenseiten von Aureka Folio (Produktname, Codename Soliton): ein Inhaltsmodell, austauschbare Stile, statische Ausgabe. Dazu ein kleiner Dienst für Kontaktformular und Terminverwaltung.
 
 ## Lokal ansehen
 
 ```sh
-go build -o bin/folio ./cmd/folio
-./bin/folio dev praxis-lindenhof                  # http://127.0.0.1:8080
-./bin/folio dev -addr :8081 atelier-nordlicht
+go build -o bin/soliton ./cmd/soliton
+./bin/soliton dev praxis-lindenhof                  # http://127.0.0.1:8080
+./bin/soliton dev -addr :8081 atelier-nordlicht
 ```
 
 `dev` baut bei Änderungen neu, sobald die Seite neu geladen wird. E-Mails werden nicht versendet, sondern unter `data/<site>/mail/` abgelegt.
@@ -28,8 +28,8 @@ Seiten liefert Caddy statisch aus. Fällt der Dienst aus, bleiben sie online; nu
 ## Neue Kundenseite
 
 1. `sites/praxis-lindenhof` unter neuem Namen kopieren und `site.json` anpassen.
-2. `folio check` meldet alle Fehler auf einmal, `folio build <site>` veröffentlicht.
-3. `folio caddy > deploy/Caddyfile`, dann Caddy und Dienst neu starten.
+2. `soliton check` meldet alle Fehler auf einmal, `soliton build <site>` veröffentlicht.
+3. `soliton caddy > deploy/Caddyfile`, dann Caddy und Dienst neu starten.
 
 Ein anderer Stil ist eine Zeile: `"theme": "kontur"`. Farben lassen sich je Kunde unter `tokens` ändern; zu geringer Kontrast wird abgelehnt.
 
@@ -41,7 +41,7 @@ Ein anderer Stil ist eine Zeile: `"theme": "kontur"`. Farben lassen sich je Kund
 
 `mode: "request"` reserviert die Zeit, der Inhaber bestätigt per Link in der E-Mail. `mode: "auto"` bucht sofort. Gäste sagen über ihren eigenen Link ab.
 
-`folio keys <site>` zeigt Kalenderadresse und Schlüssel. Anbindungen stehen in `data/<site>/integrations.json`:
+`soliton keys <site>` zeigt Kalenderadresse und Schlüssel. Anbindungen stehen in `data/<site>/integrations.json`:
 
 | Anbindung | Zweck |
 | --- | --- |
@@ -52,28 +52,28 @@ Ein anderer Stil ist eine Zeile: `"theme": "kontur"`. Farben lassen sich je Kund
 | REST | `GET /api/v1/bookings?from=&to=` und `PATCH /api/v1/bookings/<id>` mit `Authorization: Bearer <apiKey>` |
 | Einbettung | Buchung auf fremden Seiten, siehe Kopf von `themes/base/assets/booking.js` und `embedOrigins` |
 
-Webhooks sind signiert: `Folio-Signature: t=<Zeit>,v1=<HMAC-SHA256(webhookSecret, "<Zeit>.<Body>")>`. Zustellungen werden bis zu zwölfmal wiederholt und können doppelt ankommen, `Folio-Delivery` dient zum Erkennen.
+Webhooks sind signiert: `Soliton-Signature: t=<Zeit>,v1=<HMAC-SHA256(webhookSecret, "<Zeit>.<Body>")>`. Zustellungen werden bis zu zwölfmal wiederholt und können doppelt ankommen, `Soliton-Delivery` dient zum Erkennen.
 
 Standardmäßig enthalten Webhooks, Kalender-Abo und CalDAV keine Namen. `personalData` je Webhook und `calendarNames` schalten sie frei. Bei Gesundheitsberufen vorher klären, ob der Zielkalender dafür geeignet ist.
 
-Ist ein angebundener Kalender länger als zwei Stunden nicht lesbar, bestätigt Folio nicht mehr automatisch, sondern nimmt Anfragen entgegen.
+Ist ein angebundener Kalender länger als zwei Stunden nicht lesbar, bestätigt Soliton nicht mehr automatisch, sondern nimmt Anfragen entgegen.
 
 ## Betrieb
 
 ```sh
 cp .env.example .env            # SMTP eintragen
 docker compose build
-docker compose run --rm folio build
+docker compose run --rm soliton build
 docker compose up -d
 ```
 
-Änderungen an Öffnungszeiten übernimmt der Dienst sofort. Neue Sites und `integrations.json` brauchen einen Neustart. `/healthz` meldet gescheiterte Zustellungen, `folio retry <site>` stellt sie erneut an.
+Änderungen an Öffnungszeiten übernimmt der Dienst sofort. Neue Sites und `integrations.json` brauchen einen Neustart. `/healthz` meldet gescheiterte Zustellungen, `soliton retry <site>` stellt sie erneut an.
 
 Zu sichern ist das Volume `data`.
 
 ## Grenzen
 
-- Noch keine Bearbeitungsoberfläche für Kunden. `folio schema` liefert dafür die Feldbeschreibung.
+- Noch keine Bearbeitungsoberfläche für Kunden. `soliton schema` liefert dafür die Feldbeschreibung.
 - Bilder werden als JPEG ausgegeben, noch nicht als WebP.
 - Oberfläche und E-Mails sind deutsch und verwenden „Sie“.
 - Ein Kalender je Site, keine Mitarbeiter oder Räume.

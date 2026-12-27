@@ -1,4 +1,4 @@
-// folio baut Kundenseiten und betreibt Kontaktformular und Terminverwaltung.
+// soliton baut Kundenseiten und betreibt Kontaktformular und Terminverwaltung.
 package main
 
 import (
@@ -18,14 +18,14 @@ import (
 	"time"
 	_ "time/tzdata"
 
-	"github.com/aurekasystems/folio/internal/build"
-	"github.com/aurekasystems/folio/internal/content"
-	"github.com/aurekasystems/folio/internal/mail"
-	"github.com/aurekasystems/folio/internal/store"
-	"github.com/aurekasystems/folio/internal/web"
+	"github.com/aureka-systems/soliton/internal/build"
+	"github.com/aureka-systems/soliton/internal/content"
+	"github.com/aureka-systems/soliton/internal/mail"
+	"github.com/aureka-systems/soliton/internal/store"
+	"github.com/aureka-systems/soliton/internal/web"
 )
 
-const usage = `folio <Befehl> [Optionen]
+const usage = `soliton <Befehl> [Optionen]
 
   check               Inhalte aller Sites prüfen
   build [site …]      Seiten bauen und veröffentlichen
@@ -59,13 +59,13 @@ func run() error {
 		fmt.Print(usage)
 		return nil
 	}
-	fl := flag.NewFlagSet("folio", flag.ExitOnError)
+	fl := flag.NewFlagSet("soliton", flag.ExitOnError)
 	fl.Usage = func() { fmt.Print(usage) }
-	root := fl.String("root", env("FOLIO_ROOT", "."), "Ordner mit sites/ und themes/")
-	data := fl.String("data", env("FOLIO_DATA", "data"), "Datenbanken und Schlüssel")
-	out := fl.String("out", env("FOLIO_OUT", "out"), "gebaute Seiten")
-	addr := fl.String("addr", env("FOLIO_ADDR", ":8080"), "Adresse des Dienstes")
-	upstream := fl.String("upstream", "folio:8080", "Adresse des Dienstes aus Sicht von Caddy")
+	root := fl.String("root", env("SOLITON_ROOT", "."), "Ordner mit sites/ und themes/")
+	data := fl.String("data", env("SOLITON_DATA", "data"), "Datenbanken und Schlüssel")
+	out := fl.String("out", env("SOLITON_OUT", "out"), "gebaute Seiten")
+	addr := fl.String("addr", env("SOLITON_ADDR", ":8080"), "Adresse des Dienstes")
+	upstream := fl.String("upstream", "soliton:8080", "Adresse des Dienstes aus Sicht von Caddy")
 	plain := fl.Bool("http", false, "caddy: nur HTTP, wenn ein vorgelagerter Proxy HTTPS übernimmt")
 	if err := fl.Parse(os.Args[2:]); err != nil {
 		return err
@@ -168,7 +168,7 @@ func run() error {
 		if err != nil {
 			return err
 		}
-		st, err := store.Open(filepath.Join(*data, s.Name, "folio.db"))
+		st, err := store.Open(filepath.Join(*data, s.Name, "soliton.db"))
 		if err != nil {
 			return err
 		}
@@ -191,10 +191,10 @@ func run() error {
 		if len(sites) == 0 {
 			return errors.New("keine Sites gefunden")
 		}
-		s := &mail.SMTP{Host: os.Getenv("FOLIO_SMTP_HOST"), Port: env("FOLIO_SMTP_PORT", "587"), User: os.Getenv("FOLIO_SMTP_USER"),
-			Password: os.Getenv("FOLIO_SMTP_PASSWORD"), From: os.Getenv("FOLIO_SMTP_FROM")}
+		s := &mail.SMTP{Host: os.Getenv("SOLITON_SMTP_HOST"), Port: env("SOLITON_SMTP_PORT", "587"), User: os.Getenv("SOLITON_SMTP_USER"),
+			Password: os.Getenv("SOLITON_SMTP_PASSWORD"), From: os.Getenv("SOLITON_SMTP_FROM")}
 		if s.Host == "" || !content.ValidEmail(s.From) {
-			return errors.New("FOLIO_SMTP_HOST und FOLIO_SMTP_FROM sind nötig, sonst kämen Nachrichten nie an")
+			return errors.New("SOLITON_SMTP_HOST und SOLITON_SMTP_FROM sind nötig, sonst kämen Nachrichten nie an")
 		}
 		srv, err := web.New(sites, web.Options{DataRoot: *data, Sender: func(string) mail.Sender { return s }})
 		if err != nil {
@@ -305,13 +305,13 @@ func (p *preview) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 func caddyfile(sites []*content.Site, upstream string, plain bool) string {
 	var b strings.Builder
-	b.WriteString("# Erzeugt von `folio caddy`. Nicht von Hand ändern.\n{\n\tadmin off\n")
+	b.WriteString("# Erzeugt von `soliton caddy`. Nicht von Hand ändern.\n{\n\tadmin off\n")
 	if plain { // nur hinter einem eigenen Proxy darf X-Forwarded-For zählen
 		b.WriteString("\tservers {\n\t\ttrusted_proxies static private_ranges\n\t}\n")
 	}
 	b.WriteString("}\n")
 	b.WriteString(`
-(folio) {
+(soliton) {
 	encode zstd gzip
 	header {
 		Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
@@ -349,7 +349,7 @@ func caddyfile(sites []*content.Site, upstream string, plain bool) string {
 		scheme = "http://"
 	}
 	for _, s := range sites {
-		fmt.Fprintf(&b, "\n%s%s {\n\timport folio %s\n}\n", scheme, s.Domains[0], s.Name)
+		fmt.Fprintf(&b, "\n%s%s {\n\timport soliton %s\n}\n", scheme, s.Domains[0], s.Name)
 		for _, d := range s.Domains[1:] {
 			fmt.Fprintf(&b, "\n%s%s {\n\tredir https://%s{uri} permanent\n}\n", scheme, d, s.Domains[0])
 		}

@@ -1,7 +1,7 @@
 /*
- * Terminbuchung. Auf Folio-Seiten automatisch aktiv. Auf fremden Seiten:
+ * Terminbuchung. Auf Soliton-Seiten automatisch aktiv. Auf fremden Seiten:
  *   <link rel="stylesheet" href="https://KUNDE/assets/booking.css">
- *   <div data-folio-booking data-api="https://KUNDE"></div>
+ *   <div data-soliton-booking data-api="https://KUNDE"></div>
  *   <script src="https://KUNDE/assets/booking.js" defer></script>
  * Die fremde Adresse muss in booking.embedOrigins stehen.
  */
@@ -190,5 +190,5 @@
       return load(first, true);
     }).catch(giveUp);
   }
-  document.querySelectorAll('[data-folio-booking]').forEach(mount);
+  document.querySelectorAll('[data-soliton-booking]').forEach(mount);
 }());

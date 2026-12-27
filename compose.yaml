@@ -1,9 +1,9 @@
 # Eigener Host: Caddy übernimmt HTTPS. Hinter dem gemeinsamen Proxy auf Blossom
-# stattdessen `folio caddy -http` verwenden und die Ports weglassen.
-name: aureka-folio
+# stattdessen `soliton caddy -http` verwenden und die Ports weglassen.
+name: aureka-soliton
 
 services:
-  folio:
+  soliton:
     build: .
     restart: unless-stopped
     env_file: .env

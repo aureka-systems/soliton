@@ -13,8 +13,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/aurekasystems/folio/internal/calendar"
-	"github.com/aurekasystems/folio/internal/store"
+	"github.com/aureka-systems/soliton/internal/calendar"
+	"github.com/aureka-systems/soliton/internal/store"
 )
 
 // Integrations liegt außerhalb der Inhalte in data/<site>/integrations.json,
@@ -26,7 +26,7 @@ type Integrations struct {
 	WebhookSecret string `json:"webhookSecret"` // signiert Webhooks
 
 	BusyCalendars []string         `json:"busyCalendars"` // iCal-Adressen, deren Termine Zeiten sperren
-	CalDAV        *calendar.CalDAV `json:"caldav"`        // Kalender, in den Folio Termine einträgt
+	CalDAV        *calendar.CalDAV `json:"caldav"`        // Kalender, in den Soliton Termine einträgt
 	Webhooks      []Webhook        `json:"webhooks"`
 	CalendarNames bool             `json:"calendarNames"` // Namen in Feed und CalDAV ausgeben
 	AllowPrivate  bool             `json:"allowPrivate"`  // Ziele im internen Netz erlauben

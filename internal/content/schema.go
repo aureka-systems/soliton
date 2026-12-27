@@ -2,7 +2,7 @@
 //
 // Der Vertrag ist die einzige Quelle für drei Dinge: die Prüfung beim Build,
 // die Felder, auf die sich jedes Theme verlassen darf, und später die Formulare
-// im Studio (siehe `folio schema`).
+// im Studio (siehe `soliton schema`).
 package content
 
 type Kind string

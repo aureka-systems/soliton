@@ -4,14 +4,14 @@ COPY go.mod go.sum ./
 RUN go mod download
 COPY cmd cmd
 COPY internal internal
-RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /folio ./cmd/folio
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /soliton ./cmd/soliton
 
 FROM alpine:3
-RUN apk add --no-cache ca-certificates && adduser -D -u 10001 folio && install -d -o folio /srv/data /srv/out
-COPY --from=build /folio /usr/local/bin/folio
+RUN apk add --no-cache ca-certificates && adduser -D -u 10001 soliton && install -d -o soliton /srv/data /srv/out
+COPY --from=build /soliton /usr/local/bin/soliton
 COPY themes /srv/themes
-ENV FOLIO_ROOT=/srv FOLIO_DATA=/srv/data FOLIO_OUT=/srv/out
-USER folio
+ENV SOLITON_ROOT=/srv SOLITON_DATA=/srv/data SOLITON_OUT=/srv/out
+USER soliton
 EXPOSE 8080
-ENTRYPOINT ["folio"]
+ENTRYPOINT ["soliton"]
 CMD ["serve"]

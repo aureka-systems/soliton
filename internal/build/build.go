@@ -18,7 +18,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/aurekasystems/folio/internal/content"
+	"github.com/aureka-systems/soliton/internal/content"
 )
 
 const keepReleases = 5
